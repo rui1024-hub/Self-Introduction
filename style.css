@@ -221,3 +221,7 @@ h2 {
     gap: 0.8rem;
   }
 }
+.skill-item { margin-bottom: 1.2rem; }
+.skill-info { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 0.4rem; }
+.progress-bg { background: #e2e8f0; height: 12px; border-radius: 6px; overflow: hidden; }
+.progress-fill { background: #2563eb; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
