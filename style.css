@@ -221,7 +221,9 @@ h2 {
     gap: 0.8rem;
   }
 }
-.skill-item { margin-bottom: 1.2rem; }
-.skill-info { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 0.4rem; }
-.progress-bg { background: #e2e8f0; height: 12px; border-radius: 6px; overflow: hidden; }
-.progress-fill { background: #2563eb; height: 100%; border-radius: 6px; transition: width 0.5s ease; }
+.skills-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+.tag { background: #dbeafe; color: #1e40af; padding: 0.6rem 1.2rem; border-radius: 999px; font-weight: 600; transition: transform 0.2s ease, background 0.2s ease; }
+.tag:hover { transform: scale(1.1); background: #2563eb; color: #fff; }
+.tag-lg { font-size: 1.15rem; }
+.tag-md { font-size: 1rem; }
+.tag-sm { font-size: 0.9rem; }
