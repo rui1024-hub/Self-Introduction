@@ -227,3 +227,142 @@ h2 {
 .tag-lg { font-size: 1.15rem; }
 .tag-md { font-size: 1rem; }
 .tag-sm { font-size: 0.9rem; }
+.btn {
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.card-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.card-actions .btn {
+  flex: 1;
+  margin-top: 0;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #2563eb;
+  border: 1.5px solid #2563eb;
+}
+
+.btn-outline:hover {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+/* 圖片彈出視窗 (Modal) */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(15, 23, 42, 0.8);
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.modal-content {
+  position: relative;
+  background: #fff;
+  padding: 1.2rem;
+  border-radius: 12px;
+  max-width: 720px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 25px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 0.25s ease;
+}
+
+.modal-content img {
+  max-width: 100%;
+  max-height: 75vh;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+#modalCaption {
+  margin: 0.8rem 0 0.2rem;
+  font-weight: 600;
+  color: #1e293b;
+  font-size: 1.1rem;
+}
+
+.close-btn {
+  position: absolute;
+  top: 0.6rem;
+  right: 1rem;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #64748b;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.close-btn:hover {
+  color: #0f172a;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+/* B版本：技能標籤雲 */
+.skills-tags {
+  display: flex;
+  flex-wrap: nowrap; /* 電腦版強制一橫排 */
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem; /* 縮小標籤之間的距離 */
+  margin-top: 1.5rem;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap; /* 確保標籤內文字不換行 */
+  background: #dbeafe;
+  color: #1e40af;
+  padding: 0.45rem 0.9rem; /* 微調內距讓6個標籤剛好塞進一排 */
+  border-radius: 999px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.tag:hover {
+  transform: scale(1.08);
+  background: #2563eb;
+  color: #fff;
+}
+
+.tag-lg {
+  font-size: 0.95rem;
+}
+
+.tag-md {
+  font-size: 0.9rem;
+}
+
+.tag-sm {
+  font-size: 0.85rem;
+}
+
+/* 手機版窄螢幕恢復自動換行，避免超出畫面 */
+@media (max-width: 768px) {
+  .skills-tags {
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+}

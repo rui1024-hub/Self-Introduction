@@ -30,14 +30,19 @@
   </section>
 
   <!-- 技能展示區 (A/B 測試將在此修改) -->
-  <div class="skills-tags">
-  <span class="tag tag-lg">HTML5 & CSS3</span>
-  <span class="tag tag-md">JavaScript 基礎</span>
-  <span class="tag tag-lg">Git / GitHub 協作</span>
-  <span class="tag tag-sm">UI/UX 視覺排版</span>
-  <span class="tag tag-lg">團隊溝通協調</span>
-  <span class="tag tag-md">簡報與資料視覺化</span>
-</div>
+ <section id="skills" class="container">
+    <h2>核心技能</h2>
+    <div id="skills-content">
+      <div class="skills-tags">
+        <span class="tag tag-lg">HTML5 & CSS3</span>
+        <span class="tag tag-md">JavaScript 基礎</span>
+        <span class="tag tag-lg">Git / GitHub 協作</span>
+        <span class="tag tag-sm">程式分析與資安檢測</span>
+        <span class="tag tag-lg">口語表達與溝通</span>
+        <span class="tag tag-md">團隊合作與活動籌辦</span>
+      </div>
+    </div>
+  </section>
 
   <!-- 工作／經歷時間軸 -->
   <section id="experience" class="container">
@@ -79,29 +84,37 @@
     <h2>精選作品集</h2>
     <div class="projects-grid">
       <div class="card">
-        <img src="project1.jpg" alt="輪軸實作作品預覽" class="project-img">
         <h3>輪軸實作</h3>
         <p class="role">角色分工：機械結構設計與動手組裝測試</p>
         <p>運用輪軸省力與傳動原理進行機構設計與實體製作，透過反覆微調軸心與負重比例優化運轉穩定度。</p>
-        <a href="#experience" class="btn">查看詳情</a>
+        <button type="button" class="btn" onclick="openModal('project1.png', '輪軸實作')">查看作品照片</button>
       </div>
       <div class="card">
-        <img src="project2.jpg" alt="禪繞畫作品預覽" class="project-img">
         <h3>禪繞畫</h3>
         <p class="role">角色分工：圖樣構圖與手繪創作</p>
         <p>透過規律且重複的幾何線條與圖騰結構進行繪製，在專注細節與構圖平衡的過程中展現耐心與美感。</p>
-        <a href="#about" class="btn">關於我</a>
+        <button type="button" class="btn" onclick="openModal('project2.png', '禪繞畫')">查看作品照片</button>
       </div>
       <div class="card">
-        <img src="project3.jpg" alt="國際運算思維比賽預覽" class="project-img">
         <h3>國際運算思維比賽</h3>
         <p class="role">角色分工：個人參賽（邏輯推理與演算法解題）</p>
         <p>參與國際運算思維挑戰賽（Bebras），運用問題拆解、模式識別與邏輯推演解決多道程式思維題型。</p>
-        <a href="https://github.com/rui1024-hub/Self-Introduction" target="_blank" class="btn">查看 GitHub</a>
+        <div class="card-actions">
+          <button type="button" class="btn" onclick="openModal('project3.png', '國際運算思維比賽')">查看證書/照片</button>
+          <a href="https://github.com/rui1024-hub/Self-Introduction" target="_blank" class="btn btn-outline">GitHub</a>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- 圖片彈出預覽視窗 (Modal) -->
+  <div id="imageModal" class="modal" onclick="closeModal(event)">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal(event, true)">&times;</span>
+      <img id="modalImg" src="" alt="作品預覽">
+      <p id="modalCaption"></p>
+    </div>
+  </div>
   <!-- 聯絡方式 -->
   <footer id="contact" class="footer">
     <h2>聯絡方式</h2>
@@ -112,5 +125,26 @@
     </div>
     <p class="copyright">&copy; 2026 翁睿廷. All rights reserved.</p>
   </footer>
+  <script>
+    function openModal(imgSrc, captionText) {
+      const modal = document.getElementById('imageModal');
+      document.getElementById('modalImg').src = imgSrc;
+      document.getElementById('modalCaption').textContent = captionText;
+      modal.style.display = 'flex';
+    }
+
+    function closeModal(event, forceClose = false) {
+      if (forceClose || event.target.id === 'imageModal') {
+        document.getElementById('imageModal').style.display = 'none';
+      }
+    }
+
+    // 支援按鍵盤 ESC 鍵關閉彈窗
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        document.getElementById('imageModal').style.display = 'none';
+      }
+    });
+  </script>
 </body>
 </html>
